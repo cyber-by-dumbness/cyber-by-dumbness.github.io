@@ -18,6 +18,8 @@ sys.path.insert(0, str(ART))
 import md2html  # noqa: E402
 
 BASE_URL = "https://cyber-by-dumbness.github.io/"
+# Preuve de propriété pour Google Search Console (méthode « balise HTML ») : la retirer fait perdre la propriété.
+GOOGLE_VERIF = "-vX4qUPWQi64Y4fy_hWkexFi1D5S22NqbrvEehiGPpI"
 
 # (dossier, fichier source, titre, date, résumé pour la page d'accueil et les aperçus de partage)
 EPISODES = [
@@ -59,6 +61,7 @@ def head(title, desc, url, depth):
     return (f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>{t}</title>\n'
             f'<meta name="description" content="{d}">\n'
+            f'<link rel="canonical" href="{url}"><meta name="google-site-verification" content="{GOOGLE_VERIF}">\n'
             f'<meta property="og:title" content="{t}"><meta property="og:description" content="{d}">\n'
             f'<meta property="og:type" content="article"><meta property="og:url" content="{url}">\n'
             f'<meta property="og:image" content="{BASE_URL}assets/share.jpg"><meta name="twitter:card" content="summary">\n'
@@ -102,6 +105,11 @@ def main():
     for ep in EPISODES:
         episode(*ep)
     home()
+    urls = [BASE_URL] + [f"{BASE_URL}{e[0]}/" for e in EPISODES]
+    write(SITE / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n'
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+          + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+    write(SITE / "robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}sitemap.xml\n")
     (SITE / ".nojekyll").touch()
     print("ok:", ", ".join(e[0] for e in EPISODES))
 
