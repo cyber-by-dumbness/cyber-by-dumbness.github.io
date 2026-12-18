@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bruce Almighty | Cyber by Dumbness</title>
+<meta name="description" content="Episode 0. How a Raspberry Pi with one gigabyte of RAM turned into a laptop full of traps for attackers, with the arguments along the way.">
+<meta property="og:title" content="Bruce Almighty | Cyber by Dumbness"><meta property="og:description" content="Episode 0. How a Raspberry Pi with one gigabyte of RAM turned into a laptop full of traps for attackers, with the arguments along the way.">
+<meta property="og:type" content="article"><meta property="og:url" content="https://cyber-by-dumbness.github.io/episode-0/">
+<meta property="og:image" content="https://cyber-by-dumbness.github.io/assets/share.jpg"><meta name="twitter:card" content="summary">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#111214,#eceded);--dim:light-dark(#54575d,#a3a6ac);--fine:light-dark(#c3c5ca,#34363b);--mark:light-dark(#17181a,#d6d7da);--hot:#ff4f00;--hott:light-dark(#b83800,#ff7a3d);--inv:light-dark(#111214,#25272b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
+main,.in{max-width:1080px;margin:auto;padding:0 20px}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;font-weight:500;letter-spacing:-.025em;margin:44px 0 14px;max-width:19ch;text-wrap:balance}
+h2{font-size:clamp(24px,3.4vw,32px);line-height:1.15;font-weight:500;letter-spacing:-.015em;margin:64px 0 14px;max-width:26ch;text-wrap:balance}
+p,li{max-width:66ch}a{color:inherit;text-underline-offset:3px}
+.lead{font-size:20px;line-height:1.5;margin:0 0 26px}
+small,figcaption{font-size:14px;color:var(--dim);display:block}
+figure{margin:0}
+.top{display:flex;align-items:center;gap:14px;padding-top:24px}.top img{width:64px;height:64px;border-radius:10px;flex:none}.top b{display:block;font-weight:600;line-height:1.3}.top span{color:var(--dim);font-size:15px}
+.gif{margin:26px 0}.gif img{display:block;width:100%;max-width:640px;height:auto;background:#1c211c}
+#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(11px,1fr));gap:4px}
+#g i{aspect-ratio:1;background:var(--mark)}
+#g i.x{background:var(--hot);outline:3px solid var(--hot);outline-offset:1px}
+.ax{display:flex;justify-content:space-between;font-size:14px;color:var(--dim);margin:8px 0 6px}
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 3em;gap:4px 16px;align-items:center;padding:11px 0;border-top:1px solid var(--fine)}
+.row b{font-weight:600}.row u{display:block;height:14px;background:var(--mark)}.row.x u{background:var(--hot)}
+.row span{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.row q{grid-column:1/-1;color:var(--dim);font-size:15px;quotes:none;overflow-wrap:anywhere}
+.ex{background:var(--inv);color:#f3f3f3;padding:34px 0;margin:30px 0}
+.ex dl{margin:0;display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:12px 20px}
+.ex dt{color:#b4b7bd;font-size:15px}.ex dd{margin:0;font-family:"Geist Mono",monospace;font-size:15px;overflow-wrap:anywhere}
+.ex .r{color:#ff9361}
+code{font-family:"Geist Mono",monospace;font-size:.9em;overflow-wrap:anywhere}
+.n{font-size:15px;color:var(--dim);border-top:1px solid var(--fine);margin-top:64px;padding:20px 0 60px}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 3em}.row b{grid-column:1}.row span{grid-column:2;grid-row:1}.row u{grid-column:1/-1}.ex dl{grid-template-columns:minmax(0,1fr);gap:2px}.ex dd{margin-bottom:14px}}
+
+.ph{margin:26px 0;max-width:640px;padding:28px 20px;border:2px dashed var(--dim);color:var(--dim);font-size:15px;text-align:center}
+.todo{margin:20px 0;max-width:66ch;padding:14px 18px;border-left:4px solid var(--hot);background:light-dark(#fff3ec,#2a1c14);font-size:15px}
+.emb{margin:26px 0;max-width:480px}.emb iframe{display:block;width:100%;aspect-ratio:4/3;border:0}
+.emb figcaption a{color:var(--dim)}
+.gl a{display:inline-block;margin:10px 0;padding:12px 16px;border:1px solid var(--fine);text-decoration:none;font-size:15px}
+blockquote{margin:20px 0;padding-left:18px;border-left:3px solid var(--fine);font-style:italic;max-width:62ch}
+table{border-collapse:collapse;margin:16px 0;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--fine);padding:6px 12px;text-align:center}
+pre{background:var(--inv);color:#f3f3f3;padding:16px 20px;max-width:66ch;overflow-x:auto}
+pre code{font-size:15px}
+
+.back{display:inline-block;margin-top:28px;font-size:15px;color:var(--dim)}
+.list{list-style:none;padding:0;margin:30px 0}
+.list li{border-top:1px solid var(--fine);padding:20px 0;max-width:66ch}
+.list a{font-size:24px;font-weight:500;text-decoration:none}
+.list span{display:block;color:var(--dim);font-size:14px;margin:2px 0 6px}
+.list p{margin:0}
+</style></head>
+<body><main>
+<div class="top"><a href="../"><img src="../assets/otto.png" width="64" height="64" alt="A cardboard box wearing a pilot's cap, with the letters CbD where its mouth should be"></a><div><b>Cyber by Dumbness</b><span>by Otto, as himself</span></div></div>
+<small>18 December 2026</small>
+<h1>Bruce Almighty</h1>
+<h2>Let's start with the end: my antivirus ate my homework</h2>
+<p>Tonight, 18 December, I copied a log file to my laptop to write the next episode of this blog. It vanished. My antivirus, I assume. The file holds a month of commands typed by attackers into my fake servers, and there are so many of them that it now looks like malware itself.</p>
+<p>Six months ago I didn't have a fake server. I'm a sysadmin, I know my way around SSH, but the penguin? Not my country. I had a Raspberry Pi and a bad year.</p>
+<p>This is how one turned into the other.</p>
+<figure class="emb"><iframe src="https://tenor.com/embed/7999556906732707924" allowfullscreen title="« smite »"></iframe><figcaption>« smite » · <a href="https://tenor.com/view/bruce-almighty-smite-jim-carrey-jim-carry-jim-carey-bruce-almighty-gif-7999556906732707924">source</a></figcaption></figure>
+<h2>Before the Pi</h2>
+<p>Earlier this year, Malicia, one of my cats, died. I had to keep my mind busy. So: Home Assistant, then AI, then Claude. And then I found out the possibilities had no limits.</p>
+<p>I listened to this song a lot: <a href="https://genius.com/Orphan-metal-calluses-lyrics"><em>Calluses</em>, by Orphan</a>.</p>
+<blockquote><p>"…absence doesn't get sweeter with time"</p></blockquote>
+<p>In <em>Bruce Almighty</em>, Bruce gets God's powers on the worst week of his life. God puts it simply: "When you leave this building you will be endowed with all my powers."</p>
+<p>Nobody gave me all the powers. But an AI that writes code, explains Linux and never gets bored of my questions is the closest thing I've found.</p>
+<h2>June: the tomato soup</h2>
+<p>The first thing Bruce does with unlimited power is part his soup. The waitress has just told him "It's tomato." He makes a small Red Sea in it. God, off-screen, asks: "Havin' fun?"</p>
+<p>My tomato soup was a Raspberry Pi 3B+. One gigabyte of RAM. And on that one gigabyte, I ran:</p>
+<ul><li>my network's ad blocker;</li><li>a device scanner;</li><li>Cowrie, a fake server that lets attackers in and writes down everything they type;</li><li>a zip bomb, a tiny file that expands into a huge one in the hands of whoever downloads it;</li><li>a fake service;</li><li>endlessh, a trap that keeps SSH robots waiting forever, very slowly.</li></ul>
+<p>Yes, I was having fun.</p>
+<p>One rule from day one: I never go and look on that machine. So everything the traps saw had to land in a single file I could open from my PC. On 27 June it worked end to end. That's my official birthday for this whole thing.</p>
+<figure class="emb"><iframe src="https://giphy.com/embed/kfQRyUQnE63PG" allowfullscreen title="la soupe"></iframe><figcaption>la soupe · <a href="https://giphy.com/gifs/bruce-soup-almighty-kfQRyUQnE63PG">source</a></figcaption></figure>
+<h2>July: the wall</h2>
+<p>One gigabyte doesn't go far. By July the Pi was full, and I wanted more traps, more logs, more of everything.</p>
+<p>On 22 July I was comparing a mini PC at 259 € with a Raspberry Pi 5. On 25 July the answer came out of a cupboard: a rugged laptop, the kind built to be dropped on building sites, with 14 GB of RAM. Fourteen times the soup.</p>
+<p>Things went fast after that:</p>
+<ul><li><b>27 July</b>: a real dashboard, "Cyber - Attaques en direct", every attack live.</li><li><b>31 July</b>: I tried T-Pot, a whole collection of traps, in its own virtual machine. Its search engine alone wanted about 7 GB. The virtual machine went, and T-Pot replaced my home-made traps instead.</li><li><b>2 August</b>: my brand-new malware analyser opened what the traps had caught so far. Every single sample was WannaCry. In 2026. "B-e-a-utiful."</li><li><b>7 August</b>: "hell", a trap that answers attackers with an endless stream of terminal garbage designed to choke their software.</li><li><b>21 August</b>: one trap took 62,500 connection attempts in 24 hours, most of them on remote desktop.</li></ul>
+<figure class="emb"><iframe src="https://giphy.com/embed/REiJphYIQy13i" allowfullscreen title="« B-e-a-utiful »"></iframe><figcaption>« B-e-a-utiful » · <a href="https://giphy.com/gifs/beautiful-jim-carrey-REiJphYIQy13i">source</a></figcaption></figure>
+<h2>The rules, and the arguments</h2>
+<p>God gives Bruce his powers with two rules: "You can't tell anyone you're God." And: "you can't mess with free will."</p>
+<p>We had rules too. Getting there involved arguments, mostly between me and Claude.</p>
+<p><b>The counter-attack.</b> I wanted to hit back. Claude said no. So I tried to play hacker myself. I'm a sysadmin, how hard can it be? But the penguin isn't my thing, so... well. There you go.</p>
+<p>Bruce shouts at the sky: "Smite me oh mighty smiter!" Then: "What, no pestilence no boils?" Nothing happens. Same here.</p>
+<p>Where we landed is written down, dated 31 July, in my own words: the whole idea is to be a pain in the neck. Zip bombs, tar pits, hell: we waste the attacker's time and memory <em>on my machines</em>. We never go to theirs. A trap that gets people talking is never switched off. The only thing that gets cut automatically is a real remote takeover.</p>
+<p><b>The auto-ban.</b> My other AI assistant suggested that Home Assistant ban attackers automatically. Refused: fail2ban already does it, closer to the source and better.</p>
+<p><b>The time I overruled Claude.</b> For one of the traps, Claude's own tests said "don't use this model, it's worse". I switched to it anyway. It's my house.</p>
+<figure class="emb"><iframe src="https://tenor.com/embed/10843592" allowfullscreen title="« I&#x27;m God »"></iframe><figcaption>« I&#x27;m God » · <a href="https://tenor.com/view/morgan-freeman-im-god-god-bruce-almighty-gif-10843592">source</a></figcaption></figure>
+<h2>September: teaching a small AI to lie</h2>
+<p>Some of my traps don't answer with canned text. A small AI model makes up the answer, so every attacker gets a slightly different fake server.</p>
+<p>God tells Bruce: "My job. You think you can do it better, so here's your chance." So I tried. In September I trained my own version of a small model, 3 billion parameters, on my gaming graphics card, to be a better liar.</p>
+<p>I wrote the pass mark <em>before</em> the exam, so I couldn't cheat. The new model passed 32 tests out of 40, against 19 for the old one. It went live on 12 September.</p>
+<figure class="emb"><iframe src="https://giphy.com/embed/toXKzaJP3WIgM" allowfullscreen title="le clavier"></iframe><figcaption>le clavier · <a href="https://giphy.com/gifs/toXKzaJP3WIgM">source</a></figcaption></figure>
+<h2>Now</h2>
+<p>Today the laptop from the cupboard runs about a dozen traps, a live dashboard, a malware analyser that reads everything they catch, and a fake AI server that has done 801 job interviews. That's episode 1.</p>
+<p>I'm still a sysadmin who doesn't speak penguin. I couldn't hack my way out of a paper bag. But I can tell you which robot tried what, when, and how many times.</p>
+<p>Bruce spends the film doing God's job badly before he gets it. I'm still in the middle of the film.</p>
+<h2>What's next</h2>
+<ul><li>Episode 1: <em>801 job interviews</em>, my fake AI server.</li><li>Episode 2: <em>The Usual Suspects</em>, 2,858 addresses in two weeks, and the botnet that vanished.</li></ul>
+<hr>
+<p class="n"><em>Small print: dates come from my notes, kept since June 2026. "About a dozen traps" is a round number. The line under the song is from</em> Calluses <em>by Orphan. The other quotes are from</em> Bruce Almighty <em>(2003), via a fan transcript, and the GIFs are from the film, hosted by GIPHY and Tenor. Watch the film instead of reading logs. I wrote this with Claude, Anthropic's AI. Yes, the same one I argued with about the counter-attack. It didn't get a say in that paragraph. Nobody was smitten during this project. Not for lack of trying.</em></p>
+<a class="back" href="../">← All episodes</a>
+</main></body></html>
